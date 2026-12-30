@@ -9,8 +9,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Type-2](https://img.shields.io/badge/Interval_Type--2_Fuzzy_Logic-6D28D9?style=for-the-badge)
 [![CI](https://github.com/mahmmooudian/type2-uncertainty-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmmooudian/type2-uncertainty-lab/actions)
-![Version](https://img.shields.io/badge/Version-0.1.0-blue)
-![Tests](https://img.shields.io/badge/Verified_Unit_Tests-25%2F25-success)
+![Version](https://img.shields.io/badge/Version-0.2.0-blue)
+![Tests](https://img.shields.io/badge/Verified_Unit_Tests-38%2F38-success)
 ![Status](https://img.shields.io/badge/Status-Engineering_Research_Platform-blue)
 
 **Uncertainty Modeling | Fuzzy Systems | Adaptive FOU |
@@ -22,6 +22,7 @@ inference, causal adaptation, and reproducible experimental evaluation.
 [Architecture](#high-level-architecture) ·
 [Methodology](#technical-methodology) ·
 [Results](#verified-validation-results) ·
+[V2 Field Study](#version-02-field-validation) ·
 [Interface](#research-interface) ·
 [Documentation](#engineering-documentation) ·
 [Installation](#quick-start)
@@ -35,6 +36,60 @@ inference, causal adaptation, and reproducible experimental evaluation.
 Type² Uncertainty Lab is a local-first research engineering workbench based on Amir Mohammad Mahmoudian's MSc seminar *Application of Type-2 Fuzzy Sets in Modeling and Managing Uncertainty*. This independent implementation goes beyond the original 33-slide study by evaluating the untouched chronological test partition, implementing a causal adaptive footprint, and exposing an interactive research application.
 
 > Research prototype, not an operational control system. Performance is measured, not promised. Fuzzy output bounds are not statistical confidence intervals.
+
+---
+
+## Version 0.2: Field Validation
+
+Version 0.2 expands the original chronological Mackey–Glass study into a
+real-data, matched-baseline experimental framework. It adds convex General
+Type-2 alpha-plane reduction, a causal two-feature FOU gate, independent
+interval calibration, and a conditional Lyapunov/contraction certificate.
+
+| Research Component | V2 Scope |
+|---|---:|
+| Recorded datasets | 3 |
+| Recorded observations | 71,253 |
+| Non-overlapping temporal test blocks | 9 |
+| Model-condition evaluations | 5,103 |
+| Matched comparators | 7 |
+| Paired repetitions per noisy condition | 10 |
+| Alpha-plane convergence cases | 500 |
+| Certified scalar simulations | 9,000 steps |
+| Local automated Python tests | 38 |
+
+### Real data — 40% Gaussian measurement perturbation
+
+| Dataset | T1 clean | T1 robust | IT2 gated | GT2 alpha | Robust linear AR |
+|---|---:|---:|---:|---:|---:|
+| Appliance energy (Wh) | 79.118 | 67.808 | 67.794 | 67.797 | 68.400 |
+| Beijing PM2.5 (µg/m³) | 41.022 | 31.526 | 31.689 | 31.476 | 33.581 |
+| Bike rentals (count/hour) | 157.402 | 136.431 | 134.542 | 135.558 | 127.567 |
+
+Robust training improves RMSE by 14.30%, 23.15%, and 13.32% versus
+clean Type-1. The incremental benefit of fuzzy Type-2 is smaller: gated IT2
+changes RMSE by +0.02%, −0.52%, and +1.38% relative to matched robust
+Type-1 (positive is improvement). GT2 is similarly modest.
+A robust linear comparator performs best for bike rentals.
+This distinction prevents attribution of the noise-augmentation effect
+to the fuzzy inference mechanism itself.
+
+![Measured field-data robustness and ablation](docs/assets/field-ablation.png)
+
+### Numerical and theoretical evidence
+
+![GT2 alpha resolution and conditional stability](docs/assets/gt2-control.png)
+
+For 500 random 16-rule cases, the mean centroid difference relative to a
+257-plane numerical reference falls from 4.44×10⁻⁴ at nine alpha planes to
+2.74×10⁻⁵ at 33 and 1.31×10⁻⁶ at 129. Endpoints are exact for the declared
+independent convex secondary firing membership model; the integral is
+numerical. For the normalized scalar control plant, the derived contraction
+coefficient is ρ=0.84 and the bounded-input envelope is respected in
+9,000 simulated steps. The certificate is conditional on the specified plant.
+
+Read [V2 methodology](docs/V2_METHODOLOGY.md), [measured V2 validation](docs/V2_VALIDATION.md),
+[dataset provenance](data/README.md) and [V2 API](docs/V2_API.md).
 
 ---
 
@@ -161,7 +216,7 @@ All three scenarios were evaluated with separate validation calibrations.
 
 ## Research Interface
 
-The FastAPI application provides a local responsive workspace for
+The FastAPI application provides eight local responsive workspaces, including a real-data evidence browser with scenario filters, export, matched-model ablations and a live GT2 / stability explorer, alongside
 chronological forecasting, Gaussian membership and rule inspection,
 type-reduction benchmarking, exploratory regression, synthetic control,
 and export of experimental data.
@@ -181,7 +236,11 @@ and export of experimental data.
 ```text
 type2-uncertainty-lab/
 ├── fuzzy_lab/              # Inference, models, API and web interface
+│   ├── gt2.py              # Convex secondary alpha-plane reduction
+│   ├── field_study.py      # Robust training, gate, calibration and field evidence
+│   ├── certified_control.py # Projected scalar contraction certificate
 │   └── static/             # Dashboard assets
+├── data/                   # Three attributed UCI series and SHA manifest
 ├── docs/                   # Technical and scientific documentation
 ├── tests/                  # Numerical, API and browser tests
 ├── results/                # Measured data and reproducibility outputs
@@ -226,6 +285,11 @@ python -m fuzzy_lab.reproduce --out results/uniform --scenario uniform --repeats
 python -m fuzzy_lab.reproduce --out results/drift --scenario drift --repeats 30
 # Exploratory regression and control
 python -m fuzzy_lab.cli --out results/extensions --repeats 3
+# V2 real-data study and packaged dashboard evidence
+python -m fuzzy_lab.field_study --out results/v2 --repeats 10 --planes 17 --package-evidence fuzzy_lab/static/v2-results.json
+python -m fuzzy_lab.verify_v2
+# Optional figures: pip install -e ".[plots]"
+python -m fuzzy_lab.plots_v2
 # Verification
 python -m unittest discover -s tests -v
 ```
@@ -236,7 +300,7 @@ Output includes per-run and aggregate metrics, validation width selections, adap
 
 ## Engineering Trade-offs and Scientific Boundaries
 
-A Gaussian membership uncertainty band models uncertainty in membership parameters, not a probability distribution of outcomes. Width tuning using the known noise level is an oracle comparator; only the adaptive method avoids that label, and its causal proxy still requires validation on new real sensors. GT2 z-slices are an exploratory nested-band approximation, not an exact general type-2 implementation. The controller assumes a dimensionless first-order plant and is not stability-certified.
+A Gaussian membership uncertainty band models uncertainty in membership parameters, not a probability distribution of outcomes. Width tuning using the known noise level is an oracle comparator; only the adaptive method avoids that label, and its causal proxy still requires validation on new real sensors. The legacy GT2 z-slices are an exploratory approximation; V2 implements a convex independent triangular-secondary alpha-plane model with exact endpoints and numerical defuzzification. The V1 controller remains a sandbox; V2 proves a conditional scalar contraction, not general physical-plant stability. Calibration is empirical under serial dependence and distribution shift.
 
 ---
 
@@ -248,6 +312,9 @@ A Gaussian membership uncertainty band models uncertainty in membership paramete
 | [Engineering Notes](docs/ENGINEERING.md) | Architecture and operational constraints |
 | [Validation Report](docs/VALIDATION.md) | Recorded experimental and verification outcomes |
 | [API Reference](docs/API.md) | Local endpoint contracts |
+| [V2 Methodology](docs/V2_METHODOLOGY.md) | Field protocol, alpha-plane derivation and proof |
+| [V2 Validation](docs/V2_VALIDATION.md) | 5,103 measured model evaluations and verification |
+| [V2 API](docs/V2_API.md) | Field evidence, general Type-2 and certified control |
 
 ---
 
@@ -257,6 +324,8 @@ A Gaussian membership uncertainty band models uncertainty in membership paramete
 2. Wu & Mendel (2009), *Enhanced Karnik–Mendel Algorithms*, [DOI](https://doi.org/10.1109/TFUZZ.2008.924329).
 3. Mendel & John (2002), *Type-2 Fuzzy Sets Made Simple*, [DOI](https://doi.org/10.1109/91.995115).
 4. Liang & Mendel (2000), *Interval Type-2 Fuzzy Logic Systems: Theory and Design*, [DOI](https://doi.org/10.1109/91.873577).
+5. Mendel et al. (2009), [α-Plane Representation for Type-2 Fuzzy Sets: Theory and Applications](https://sipi.usc.edu/~mendel/publications/Mendeletalalpha-planeTFS10-09.pdf).
+6. UCI datasets: [Appliances Energy Prediction](https://doi.org/10.24432/C5VC8G), [Beijing Multi-Site Air Quality](https://doi.org/10.24432/C5RK5G), [Bike Sharing](https://doi.org/10.24432/C5W894).
 
 ---
 

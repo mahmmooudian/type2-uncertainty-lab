@@ -1,0 +1,25 @@
+name: Reproduce V2 Field Study
+on:
+  workflow_dispatch:
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[plots,test]"
+      - run: python -m fuzzy_lab.field_study --out /tmp/field --repeats 10 --planes 17
+      - run: python -m fuzzy_lab.verify_v2 --out /tmp/field/verification.json
+      - run: python -m fuzzy_lab.plots_v2 --results /tmp/field --out /tmp/figures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduced-v2-evidence
+          path: |
+            /tmp/field/
+            /tmp/figures/

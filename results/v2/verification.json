@@ -1,0 +1,405 @@
+{
+  "alpha_convergence": [
+    {
+      "planes": 9,
+      "cases": 500,
+      "mean_abs_error": 0.00044417116275626234,
+      "max_abs_error": 0.0023664900223079877,
+      "reference_planes": 257,
+      "max_nesting_violation": 0.0
+    },
+    {
+      "planes": 17,
+      "cases": 500,
+      "mean_abs_error": 0.00011098489718619125,
+      "max_abs_error": 0.0006776092492482011,
+      "reference_planes": 257,
+      "max_nesting_violation": 0.0
+    },
+    {
+      "planes": 33,
+      "cases": 500,
+      "mean_abs_error": 2.7397077762235608e-05,
+      "max_abs_error": 0.00013775160222684324,
+      "reference_planes": 257,
+      "max_nesting_violation": 0.0
+    },
+    {
+      "planes": 65,
+      "cases": 500,
+      "mean_abs_error": 6.529368967650677e-06,
+      "max_abs_error": 3.711970372760609e-05,
+      "reference_planes": 257,
+      "max_nesting_violation": 0.0
+    },
+    {
+      "planes": 129,
+      "cases": 500,
+      "mean_abs_error": 1.3127749660396087e-06,
+      "max_abs_error": 8.763064914707464e-06,
+      "reference_planes": 257,
+      "max_nesting_violation": 0.0
+    }
+  ],
+  "control_certificate": {
+    "b": 0.16,
+    "kmax": 1.2,
+    "rho": 0.84,
+    "stable": true,
+    "input_bound": 0.0392,
+    "ultimate_bound": 0.24499999999999994,
+    "inequality": "|e[k+1]| <= rho |e[k]| + b Kmax |n[k]| + |d[k]| + |r[k+1]-r[k]|"
+  },
+  "control_runs": [
+    {
+      "seed": 0,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.043032417853588315,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 0,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04273031281402547,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 1,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04769410889985333,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 1,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.047377252523923136,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 2,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.045045780441462645,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 2,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04477758889092751,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 3,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.041621793568948115,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 3,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04133228881410243,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 4,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.049308892700045286,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 4,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.048974435798778214,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 5,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.0493081524007162,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 5,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04898939563426344,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 6,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04644797911327515,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 6,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04612745004708186,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 7,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04866922148058067,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 7,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04832386778954401,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 8,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.044560546617907114,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 8,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.044295334458823284,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 9,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04528365944086026,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 9,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04499840345555919,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 10,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.0471004701955245,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 10,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04680044930903899,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 11,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04761714317716163,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 11,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04736911651890597,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 12,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.051372152517397025,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 12,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.05107784184780956,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 13,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04421980650941402,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 13,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04392951698316555,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 14,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04950583310466921,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 14,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04922278484519599,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 15,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.046686015992318114,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 15,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04640382676287074,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 16,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.05020530592541804,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 16,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04986838302081416,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 17,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04913641554287841,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 17,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04885488181758145,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 18,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04167794677113991,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 18,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04147018588382187,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 19,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.045927474648861065,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 19,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.045672303531024416,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 20,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04512663300802431,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 20,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.0448689477673617,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 21,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.05057586463118166,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 21,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.0502748183591906,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 22,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.05015409761145482,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 22,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04983553519536684,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 23,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.047877243096605696,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 23,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.047577520750814006,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 24,
+      "model": "T1",
+      "steps": 180,
+      "rmse": 0.04196797300050055,
+      "max_bound_violation": 0.0
+    },
+    {
+      "seed": 24,
+      "model": "IT2",
+      "steps": 180,
+      "rmse": 0.04171794080255444,
+      "max_bound_violation": 0.0
+    }
+  ]
+}

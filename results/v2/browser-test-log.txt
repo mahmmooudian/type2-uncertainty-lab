@@ -1,0 +1,2 @@
+V2 local browser smoke test not completed: system Chromium wrapper lacks actual executable; Playwright browser download returned HTTP 403.
+GitHub Actions browser job configured for desktop/mobile flow, screenshot export, and JS syntax check.

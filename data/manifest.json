@@ -1,0 +1,47 @@
+{
+  "energy": {
+    "url": "https://archive.ics.uci.edu/static/public/374/appliances%2Benergy%2Bprediction.zip",
+    "doi": "https://doi.org/10.24432/C5VC8G",
+    "citation": "Candanedo, L. (2017). Appliances Energy Prediction. UCI Machine Learning Repository.",
+    "license": "CC BY 4.0",
+    "column": "Appliances",
+    "unit": "Wh",
+    "cadence_seconds": 600,
+    "samples": 19735,
+    "missing": 0,
+    "first": "2016-01-11 17:00:00",
+    "last": "2016-05-27 18:00:00",
+    "archive_sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+    "derived_sha256": "99aff787c799fe2068e33edf33448327e1a6ce50cf8e810a6f903053ba58c1cc"
+  },
+  "bike": {
+    "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "doi": "https://doi.org/10.24432/C5W894",
+    "citation": "Fanaee-T, H. (2013). Bike Sharing. UCI Machine Learning Repository.",
+    "license": "CC BY 4.0",
+    "column": "cnt",
+    "unit": " rentals/hour",
+    "cadence_seconds": 3600,
+    "samples": 17544,
+    "missing": 165,
+    "first": "2011-01-01 00:00:00",
+    "last": "2012-12-31 23:00:00",
+    "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "derived_sha256": "4aefba6db543a54b5f81d88321b9481b517898231599d03a9d034144ea3681bf"
+  },
+  "beijing": {
+    "url": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+    "doi": "https://doi.org/10.24432/C5RK5G",
+    "citation": "Chen, S. (2017). Beijing Multi-Site Air Quality. UCI Machine Learning Repository.",
+    "license": "CC BY 4.0",
+    "column": "Aotizhongxin: PM2.5",
+    "unit": "ug/m3",
+    "cadence_seconds": 3600,
+    "samples": 35064,
+    "missing": 925,
+    "first": "2013-03-01 00:00:00",
+    "last": "2017-02-28 23:00:00",
+    "archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "derived_sha256": "c6e20ac8f7114ca25c052f8e93437aebe06cfa01ec2f97200ae715dafc15f7fa"
+  }
+}

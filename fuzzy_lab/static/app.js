@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const colors=['#66dfc4','#85a9ff','#ffce85','#f5a1c4','#b9a2ff','#98b4c6'];
+const colors=['#66dfc4','#85a9ff','#ffce85','#f5a1c4','#b9a2ff','#98b4c6','#f3e87b'];
 const fmt=(x,n=4)=>Number.isFinite(x)?Number(x).toFixed(n):"—";
 const pct=x=>fmt(100*x,1)+'%';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -88,3 +88,40 @@ function decision(){let l=Number($('dlow').value),u=Number($('dhigh').value),t=N
 ['dlow','dhigh','dthreshold'].forEach(id=>$(id).oninput=decision);decision();
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-current',x===b?'page':'false')});document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='fou'&&!$('probe-kpis').children.length)probe();window.scrollTo(0,0)});
 api('/health').then(()=>$('health').textContent='Engine online').catch(()=>$('health').textContent='Engine unavailable');
+
+// V2 evidence browser. All evidence is pulled from the packaged experiment artifact.
+let fieldData=null,fieldRows=[];
+function fieldRender(){
+ if(!fieldData)return;
+ const dataset=$('field-dataset').value,scenario=$('field-scenario').value,metric=$('field-metric').value;
+ const source=fieldData.metadata.sources[dataset],folds=fieldData.folds.filter(x=>x.dataset===dataset);
+ fieldRows=fieldData.summary.filter(x=>x.dataset===dataset&&x.scenario===scenario);
+ const cases=[...new Set(fieldRows.map(x=>x.model))];
+ metricsCards('field-kpis',[['RECORDED OBSERVATIONS',source.samples.toLocaleString(),source.unit],['MISSING OBSERVATIONS',source.missing.toLocaleString(),'No target imputation'],['TEST FOLDS',String(folds.length),'Non-overlapping test blocks'],['PERTURBATION REPEATS',String(fieldData.metadata.repeats),'Paired per noisy condition']]);
+ chart('field-chart',groupSeries(fieldRows,'model',metric,'noise',cases),{xLabel:'Noise / train std',yLabel:metric.replaceAll('_',' '),percent:metric==='calibrated_coverage',fixedY:metric==='calibrated_coverage'?[0,1]:null});
+ table('field-table',['Noise','Model','RMSE','MAE','Fuzzy coverage','Calibrated coverage','Calibrated width','Interval score'],fieldRows.map(x=>[pct(x.noise),x.model,fmt(x.rmse,3),fmt(x.mae,3),pct(x.coverage),pct(x.calibrated_coverage),fmt(x.calibrated_width,3),fmt(x.interval_score,3)]));
+ const paired=fieldData.paired.filter(r=>r.dataset===dataset&&r.scenario===scenario);
+ table('field-paired',['Noise','Baseline','Candidate','Relative RMSE change','Paired wins','Fold difference range'],paired.map(x=>[pct(x.noise),x.baseline,x.candidate,fmt(x.relative_improvement_pct,3)+'%',x.paired_wins+'/'+x.paired_runs,x.fold_range.map(v=>fmt(v,4)).join(' to ')]));
+ table('field-folds',['Fold','Train windows','Validation windows','Calibration windows','Test windows','Fixed FOU','Causal gate widths'],folds.map(x=>[x.fold,x.train_rows,x.validation_rows,x.calibration_rows,x.test_rows,fmt(x.fixed_width,2),x.gate_widths.map(w=>fmt(w,2)).join(' / ')]));
+ $('field-status').textContent='Complete · measured held-out evidence';$('field-export').disabled=!fieldRows.length;
+}
+async function loadField(){
+ if(fieldData){fieldRender();return}
+ try{fieldData=await api('/api/v2/field');fieldRender()}catch(e){$('field-status').textContent='Error: '+e.message}
+}
+['field-dataset','field-scenario','field-metric'].forEach(id=>$(id).onchange=fieldRender);
+$('field-export').onclick=()=>download('type2-field-evidence.csv',csv(fieldRows),'text/csv');
+document.querySelector('[data-tab="field"]').addEventListener('click',loadField);
+$('runalpha').onclick=()=>run('runalpha','alpha-status',async()=>{
+ const r=await api('/api/v2/alpha',{value:Number($('alpha-value').value),uncertainty:Number($('alpha-width').value),planes:Number($('alpha-planes').value)});
+ metricsCards('alpha-kpis',[['OUTPUT CENTROID',fmt(r.centroid,6),'Layer-cake integration'],['SUPPORT',r.support.map(x=>fmt(x)).join(' – '),'Alpha = 0'],['CORE',fmt(r.core,6),'Alpha = 1'],['PLANES',String(r.planes),'Exact endpoints per plane']]);
+ chart('alpha-chart',[{name:'Left α-cut',points:r.alpha.map((a,i)=>[r.left[i],a])},{name:'Right α-cut',points:r.alpha.map((a,i)=>[r.right[i],a])}],{xLabel:'Consequent output',yLabel:'Secondary grade',fixedY:[0,1]});
+ table('alpha-table',['α','Lower','Upper','Width'],r.alpha.map((a,i)=>[fmt(a,3),fmt(r.left[i],6),fmt(r.right[i],6),fmt(r.right[i]-r.left[i],6)]));
+});
+$('runcert').onclick=()=>run('runcert','cert-status',async()=>{
+ const r=await api('/api/v2/certified-control',{noise_bound:Number($('cert-noise').value),disturbance_bound:Number($('cert-disturbance').value),b:Number($('cert-b').value),kmax:Number($('cert-k').value)});
+ const c=r.certificate;
+ metricsCards('cert-kpis',[['CONTRACTION ρ',fmt(c.rho,4),'Must be < 1'],['ULTIMATE BOUND',fmt(c.ultimate_bound,4),'Constant reference'],['WORST INPUT',fmt(c.input_bound,4),'Bounded noise + disturbance'],['CERTIFICATE',c.stable?'VALID':'INVALID','Conditional scalar model']]);
+ chart('cert-chart',r.curves.flatMap(x=>[{name:x.model+' error',points:x.error.map((v,i)=>[i,v])},{name:x.model+' proven envelope',points:x.bound.map((v,i)=>[i,v])}]),{xLabel:'Time step',yLabel:'Absolute error'});
+ table('cert-table',['Model','Tracking RMSE','Maximum bound violation'],r.curves.map(x=>[x.model,fmt(x.rmse,6),fmt(x.max_bound_violation,10)]));
+});

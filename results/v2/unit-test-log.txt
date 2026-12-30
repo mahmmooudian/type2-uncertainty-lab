@@ -1,0 +1,43 @@
+test_control (test_api.APITest.test_control) ... ok
+test_health (test_api.APITest.test_health) ... ok
+test_home (test_api.APITest.test_home) ... ok
+test_invalid (test_api.APITest.test_invalid) ... ok
+test_probe (test_api.APITest.test_probe) ... ok
+test_research (test_api.APITest.test_research) ... ok
+test_adaptive_mapping (test_models.Models.test_adaptive_mapping) ... ok
+test_causal_features (test_models.Models.test_causal_features) ... ok
+test_clean_target_not_sensor (test_models.Models.test_clean_target_not_sensor) ... ok
+test_control (test_models.Models.test_control) ... ok
+test_custom_comparison (test_models.Models.test_custom_comparison) ... ok
+test_fuzzy_model_modes (test_models.Models.test_fuzzy_model_modes) ... ok
+test_linear_tsk (test_models.Models.test_linear_tsk) ... ok
+test_mackey_glass_split (test_models.Models.test_mackey_glass_split) ... ok
+test_membership_contains_nominal (test_models.Models.test_membership_contains_nominal) ... ok
+test_membership_width_monotonic (test_models.Models.test_membership_width_monotonic) ... ok
+test_nested_prediction (test_models.Models.test_nested_prediction) ... ok
+test_research_protocol (test_models.Models.test_research_protocol) ... ok
+test_batch_crosscheck (test_reduction.ReducerTests.test_batch_crosscheck) ... ok
+test_invalid (test_reduction.ReducerTests.test_invalid) ... ok
+test_random_oracle (test_reduction.ReducerTests.test_random_oracle) ... ok
+test_slide_example (test_reduction.ReducerTests.test_slide_example) ... ok
+test_type1_collapse (test_reduction.ReducerTests.test_type1_collapse) ... ok
+test_vertex_oracle (test_reduction.ReducerTests.test_vertex_oracle) ... ok
+test_zero_and_ties (test_reduction.ReducerTests.test_zero_and_ties) ... ok
+test_convergence_and_invalid (test_v2.AlphaTests.test_convergence_and_invalid) ... ok
+test_exact_plane_endpoints (test_v2.AlphaTests.test_exact_plane_endpoints) ... ok
+test_singleton_and_symmetry (test_v2.AlphaTests.test_singleton_and_symmetry) ... ok
+test_tsk_zero_width (test_v2.AlphaTests.test_tsk_zero_width) ... ok
+test_certificate_and_nonexpansiveness (test_v2.ControlTests.test_certificate_and_nonexpansiveness) ... ok
+test_noiseless_contraction (test_v2.ControlTests.test_noiseless_contraction) ... ok
+test_chronological_folds (test_v2.ProtocolTests.test_chronological_folds) ... ok
+test_dataset_integrity (test_v2.ProtocolTests.test_dataset_integrity) ... ok
+test_gate_and_quantile (test_v2.ProtocolTests.test_gate_and_quantile) ... ok
+test_missing_and_causality (test_v2.ProtocolTests.test_missing_and_causality) ... ok
+test_small_end_to_end (test_v2.ProtocolTests.test_small_end_to_end) ... ok
+test_alpha_and_certificate (test_v2.V2APITests.test_alpha_and_certificate) ... ok
+test_field_artifact (test_v2.V2APITests.test_field_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 3.994s
+
+OK
