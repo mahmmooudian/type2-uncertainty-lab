@@ -1,0 +1,32 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_control (test_api.APITest.test_control) ... ok
+test_health (test_api.APITest.test_health) ... ok
+test_home (test_api.APITest.test_home) ... ok
+test_invalid (test_api.APITest.test_invalid) ... ok
+test_probe (test_api.APITest.test_probe) ... ok
+test_research (test_api.APITest.test_research) ... ok
+test_adaptive_mapping (test_models.Models.test_adaptive_mapping) ... ok
+test_causal_features (test_models.Models.test_causal_features) ... ok
+test_clean_target_not_sensor (test_models.Models.test_clean_target_not_sensor) ... ok
+test_control (test_models.Models.test_control) ... ok
+test_custom_comparison (test_models.Models.test_custom_comparison) ... ok
+test_fuzzy_model_modes (test_models.Models.test_fuzzy_model_modes) ... ok
+test_linear_tsk (test_models.Models.test_linear_tsk) ... ok
+test_mackey_glass_split (test_models.Models.test_mackey_glass_split) ... ok
+test_membership_contains_nominal (test_models.Models.test_membership_contains_nominal) ... ok
+test_membership_width_monotonic (test_models.Models.test_membership_width_monotonic) ... ok
+test_nested_prediction (test_models.Models.test_nested_prediction) ... ok
+test_research_protocol (test_models.Models.test_research_protocol) ... ok
+test_batch_crosscheck (test_reduction.ReducerTests.test_batch_crosscheck) ... ok
+test_invalid (test_reduction.ReducerTests.test_invalid) ... ok
+test_random_oracle (test_reduction.ReducerTests.test_random_oracle) ... ok
+test_slide_example (test_reduction.ReducerTests.test_slide_example) ... ok
+test_type1_collapse (test_reduction.ReducerTests.test_type1_collapse) ... ok
+test_vertex_oracle (test_reduction.ReducerTests.test_vertex_oracle) ... ok
+test_zero_and_ties (test_reduction.ReducerTests.test_zero_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 4.756s
+
+OK
