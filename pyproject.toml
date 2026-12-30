@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "type2-uncertainty-lab"
+version = "0.1.0"
+description = "Reproducible interval type-2 fuzzy inference and Mackey-Glass uncertainty research"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "fastapi>=0.110,<1", "uvicorn>=0.27,<1", "pydantic>=2,<3"]
+
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1", "playwright>=1.40,<2"]
+
+[project.scripts]
+fuzzy-lab = "fuzzy_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fuzzy_lab*"]
+
+[tool.setuptools.package-data]
+fuzzy_lab = ["static/*.html", "static/*.css", "static/*.js"]
