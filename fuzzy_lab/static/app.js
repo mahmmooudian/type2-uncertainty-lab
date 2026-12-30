@@ -10,7 +10,7 @@ async function api(url,data){
 }
 function table(container,headers,rows){$(container).innerHTML='<table><thead><tr>'+headers.map(v=>'<th scope="col">'+escape(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
 function chart(id,series,{xLabel='',yLabel='',percent=false,fixedY=null}={}){
- const el=$(id),W=550,H=260,L=67,R=18,T=14,B=49,pw=W-L-R,ph=H-T-B;
+ const el=$(id),W=Math.max(300,Math.min(800,Math.round(el.clientWidth||550))),H=W<450?225:260,L=W<450?55:67,R=18,T=14,B=49,pw=W-L-R,ph=H-T-B;
  const all=series.flatMap(s=>s.points.concat(s.lower||[],s.upper||[])).filter(p=>p.every(Number.isFinite));
  if(!all.length){el.textContent='No valid values.';return}
  let xmin=Math.min(...all.map(x=>x[0])),xmax=Math.max(...all.map(x=>x[0])),ymin=Math.min(...all.map(x=>x[1])),ymax=Math.max(...all.map(x=>x[1]));
@@ -20,7 +20,8 @@ function chart(id,series,{xLabel='',yLabel='',percent=false,fixedY=null}={}){
  const path=ps=>ps.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(2)+' '+Y(p[1]).toFixed(2)).join(' ');
  let svg='<svg role="img" aria-label="'+escape(yLabel+' by '+xLabel)+'" viewBox="0 0 '+W+' '+H+'"><g font-size="10" fill="#97abc5">';
  for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4;svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#28364a"/><text x="'+(L-8)+'" y="'+(Y(y)+3)+'" text-anchor="end">'+escape(percent?pct(y):fmt(y,Math.abs(ymax)<.5?3:2))+'</text>'}
- for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4;svg+='<text x="'+X(x)+'" y="'+(H-B+18)+'" text-anchor="middle">'+escape(fmt(x,xmax<=1?2:0))+'</text>'}
+ const observedX=[...new Set(all.map(p=>p[0]))].sort((a,b)=>a-b);const ticks=observedX.length<=5?observedX:Array.from({length:5},(_,i)=>xmin+(xmax-xmin)*i/4);
+ for(const x of ticks){svg+='<text x="'+X(x)+'" y="'+(H-B+18)+'" text-anchor="middle">'+escape(fmt(x,xmax<=1?2:0))+'</text>'}
  svg+='<text x="'+(L+pw/2)+'" y="'+(H-5)+'" text-anchor="middle">'+escape(xLabel)+'</text><text transform="translate(12 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">'+escape(yLabel)+'</text></g>';
  series.forEach((s,i)=>{let color=s.color||colors[i%colors.length];if(s.lower&&s.upper){
  svg+='<path d="'+path(s.lower)+' '+path([...s.upper].reverse()).replace(/^M/,'L')+' Z" fill="'+color+'" opacity=".22"/>'}
@@ -86,6 +87,7 @@ $('runcontrol').onclick=()=>run('runcontrol','control-status',async()=>{
 });
 function decision(){let l=Number($('dlow').value),u=Number($('dhigh').value),t=Number($('dthreshold').value);$('decision').textContent=l>u?'Invalid interval: lower must not exceed upper.':u<t?'Below threshold → continue monitoring.':l>t?'Above threshold → review potential action.':'Threshold intersects uncertainty interval → re-measure.'}
 ['dlow','dhigh','dthreshold'].forEach(id=>$(id).oninput=decision);decision();
+document.querySelector('.nav.active').setAttribute('aria-current','page');
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-current',x===b?'page':'false')});document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='fou'&&!$('probe-kpis').children.length)probe();window.scrollTo(0,0)});
 api('/health').then(()=>$('health').textContent='Engine online').catch(()=>$('health').textContent='Engine unavailable');
 

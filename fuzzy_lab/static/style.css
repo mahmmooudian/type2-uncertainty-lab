@@ -8,3 +8,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 @media(min-width:651px){.sidebar nav{overflow-y:auto;min-height:0}.sideBottom{padding-top:12px}.sidebar{overflow:hidden}}
 #field .chart,#alpha .chart{margin-top:12px}
 #alpha-kpis .metric strong{font-size:clamp(18px,2vw,27px)}
+
+.table-hint{display:none}
+@media(max-width:650px){#field .form label,#alpha .form label{flex:1 1 100%;min-width:0}#field .table-hint{display:block;color:var(--muted);font-size:12px;margin:12px 0 8px}#field .scroll,#alpha .scroll{max-height:28rem;overscroll-behavior:contain}.nav:focus-visible{outline-offset:-3px}}

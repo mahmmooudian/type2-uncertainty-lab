@@ -78,7 +78,7 @@ simulation, establishes the conditional certificate.
   live α-plane inference, bounded control, field evidence filtering, CSV
   export and responsive overflow. Local Chromium was unavailable
   (system wrapper pointed to a missing executable, Playwright download HTTP 403).
-  GitHub Actions performs the V2 browser test and publishes screenshot artifacts.
+  The V2 browser job passed on [GitHub Actions run 52743076956](https://github.com/mahmmooudian/type2-uncertainty-lab/actions/runs/52743076956), including desktop/mobile checks and screenshot capture. Subsequent CI runs verify later refinements.
 - Local reports are in `results/v2/`; exact CI status is shown by the
   repository's CI badge and Actions run.
 

@@ -231,6 +231,17 @@ and export of experimental data.
 
 ---
 
+### Verified interface preview
+
+The dashboard was exercised on desktop and mobile using Playwright in [GitHub Actions](https://github.com/mahmmooudian/type2-uncertainty-lab/actions/runs/52743076956).
+These are actual screenshots from the tested V2 build, not rendered mockups.
+
+[Field evidence workspace](docs/screenshots/field-desktop.png) ·
+[GT2 and stability workspace](docs/screenshots/alpha-control-desktop.png) ·
+[Mobile field workspace](docs/screenshots/field-mobile.png)
+
+![Field evidence workspace preview](docs/screenshots/field-desktop.png)
+
 ## Repository Structure
 
 ```text
